@@ -197,7 +197,7 @@
     <!-- LOGIN SCREEN -->
     <div id="login-screen">
         <div class="login-container glass">
-            <div style="margin-bottom:12px"><img src="/logo.svg" alt="NoPanic" style="width:64px;height:64px;margin:0 auto;display:block;border-radius:14px;box-shadow:0 4px 24px rgba(99,102,241,0.3)"></div>
+            <div style="margin-bottom:12px"><img src="/logo.png" alt="NoPanic" style="width:80px;height:80px;margin:0 auto;display:block;border-radius:50%;box-shadow:0 4px 24px rgba(99,102,241,0.4)"></div>
             <div class="login-logo">NoPanic</div>
             <p class="login-subtitle">Student Learning Management System</p>
             <div class="login-tabs">
@@ -224,7 +224,7 @@
     <!-- MAIN APP -->
     <div id="app-screen">
         <nav class="sidebar">
-            <div class="sidebar-logo" style="margin-bottom:8px"><img src="/logo.svg" alt="NP" style="width:40px;height:40px;border-radius:10px"></div>
+            <div class="sidebar-logo" style="margin-bottom:8px"><img src="/logo.png" alt="NP" style="width:42px;height:42px;border-radius:50%"></div>
             <button class="nav-btn active" data-section="dashboard" onclick="switchSection('dashboard')">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 <span class="tooltip">Dashboard</span>
