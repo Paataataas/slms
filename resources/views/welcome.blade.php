@@ -376,7 +376,7 @@
     </form></div></div>
 
     <script>
-    const CSRF = document.querySelector('meta[name="csrf-token"]').content;
+    let CSRF = document.querySelector('meta[name="csrf-token"]').content;
     let currentUser = null, timerInterval = null, timerRunning = false, timerSeconds = 25 * 60, totalTimerSeconds = 25 * 60, isBreak = false, timerStartedAt = null, selectedNoteColor = '#6366f1';
 
     async function api(url, method = 'GET', data = null) {
@@ -418,7 +418,7 @@
         finally { btn.textContent = 'Create Account'; btn.disabled = false; }
     }
 
-    async function handleLogout() { try { await api('/auth/logout', 'POST'); } catch (e) {} currentUser = null; document.getElementById('login-screen').style.display = 'flex'; document.getElementById('app-screen').style.display = 'none'; if (timerInterval) { clearInterval(timerInterval); timerRunning = false; } }
+    async function handleLogout() { try { await api('/auth/logout', 'POST'); } catch (e) {} currentUser = null; if (timerInterval) { clearInterval(timerInterval); timerRunning = false; } try { var r = await fetch('/', { credentials: 'same-origin' }); var html = await r.text(); var m = html.match(/meta name="csrf-token" content="([^"]+)"/); if (m) { CSRF = m[1]; document.querySelector('meta[name="csrf-token"]').content = CSRF; } } catch (e) {} document.getElementById('login-screen').style.display = 'flex'; document.getElementById('app-screen').style.display = 'none'; }
 
     async function checkAuth() { try { var d = await api('/auth/user'); if (d.authenticated) { currentUser = d.user; enterApp(); } } catch (e) {} }
 
@@ -509,7 +509,7 @@
     async function loadNotes() {
         try {
             var notes = await api('/api/notes'); var el = document.getElementById('notes-list'); var h = '';
-            notes.forEach(n => { h += '<div class="note-card" style="border-top-color:' + n.color + '"><div class="note-title">' + esc(n.title) + '</div>' + (n.subject ? '<div style="font-size:12px;color:var(--accent);margin-bottom:8px">' + esc(n.subject) + '</div>' : '') + '<div class="note-content">' + esc(n.content || '') + '</div><div class="note-footer"><span>' + fmtDT(n.updated_at) + '</span><div class="note-actions"><button class="note-action-btn" onclick="editNote(' + n.id + ')" data-title="' + escA(n.title) + '" data-subject="' + escA(n.subject || '') + '" data-content="' + escA(n.content || '') + '" data-color="' + n.color + '" title="Edit">&#9998;</button><button class="note-action-btn" onclick="togglePin(' + n.id + ',' + (n.pinned ? 'false' : 'true') + ')" title="' + (n.pinned ? 'Unpin' : 'Pin') + '">' + (n.pinned ? '&#128204;' : '&#128205;') + '</button><button class="note-action-btn" onclick="deleteNote(' + n.id + ')" title="Delete">&times;</button></div></div></div>'; });
+            notes.forEach(n => { h += '<div class="note-card" style="border-top-color:' + escA(n.color) + '"><div class="note-title">' + esc(n.title) + '</div>' + (n.subject ? '<div style="font-size:12px;color:var(--accent);margin-bottom:8px">' + esc(n.subject) + '</div>' : '') + '<div class="note-content">' + esc(n.content || '') + '</div><div class="note-footer"><span>' + fmtDT(n.updated_at) + '</span><div class="note-actions"><button class="note-action-btn" onclick="editNote(' + n.id + ')" data-title="' + escA(n.title) + '" data-subject="' + escA(n.subject || '') + '" data-content="' + escA(n.content || '') + '" data-color="' + escA(n.color) + '" title="Edit">&#9998;</button><button class="note-action-btn" onclick="togglePin(' + n.id + ',' + (n.pinned ? 'false' : 'true') + ')" title="' + (n.pinned ? 'Unpin' : 'Pin') + '">' + (n.pinned ? '&#128204;' : '&#128205;') + '</button><button class="note-action-btn" onclick="deleteNote(' + n.id + ')" title="Delete">&times;</button></div></div></div>'; });
             h += "<div class=\"add-note-card\" onclick=\"openModal('note-modal')\"><div class=\"plus\">+</div><div>Add a new note</div></div>";
             el.innerHTML = h;
         } catch (e) { console.error('Notes:', e); }

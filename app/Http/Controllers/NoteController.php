@@ -24,7 +24,7 @@ class NoteController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'nullable|string',
             'subject' => 'nullable|string|max:255',
-            'color' => 'nullable|string|max:20',
+            'color' => 'nullable|string|regex:/^#[0-9a-fA-F]{6}$/',
         ]);
 
         $note = Auth::user()->notes()->create($request->only([
@@ -44,7 +44,7 @@ class NoteController extends Controller
             'title' => 'sometimes|string|max:255',
             'content' => 'nullable|string',
             'subject' => 'nullable|string|max:255',
-            'color' => 'nullable|string|max:20',
+            'color' => 'nullable|string|regex:/^#[0-9a-fA-F]{6}$/',
             'pinned' => 'sometimes|boolean',
         ]);
 
