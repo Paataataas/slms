@@ -10,7 +10,6 @@ class PomodoroSession extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'label',
         'duration_minutes',
         'break_minutes',

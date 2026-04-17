@@ -12,11 +12,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Auth routes
-Route::post('/auth/register', [AuthController::class, 'register']);
-Route::post('/auth/login', [AuthController::class, 'login']);
+// Auth routes (rate-limited to mitigate credential stuffing / brute-force)
+Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:3,60');
 Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth');
-Route::get('/auth/user', [AuthController::class, 'user']);
+Route::get('/auth/user', [AuthController::class, 'user'])->middleware('throttle:30,1');
 
 // Protected API routes
 Route::middleware('auth')->group(function () {
